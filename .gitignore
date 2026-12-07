@@ -1,0 +1,5 @@
+node_modules/
+tools/cloudflared*
+*.log
+.DS_Store
+Thumbs.db

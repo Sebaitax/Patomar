@@ -1,0 +1,13 @@
+{
+  "name": "patomar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PaTomar - ¡El juego pa' tomar!",
+  "scripts": {
+    "start": "node server.js",
+    "publicar": "node publicar.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -56,6 +56,15 @@ const hooks = {
     playRandom: (pl) => music.playRandom(pl),
     pause: music.pause, resume: music.resume, stop: music.stop,
   },
+  // "Adivina la canción": rasguño + redoble bajo tu voz, platillo, y recién ahí la música
+  async songIntro() {
+    sfx.scratch(0.12);
+    const stopRoll = sfx.roll();
+    await narrate('cat_cancion');
+    stopRoll();
+    sfx.crash();
+    await new Promise((r) => setTimeout(r, 450));
+  },
 };
 
 function startLocal(saved) {
@@ -166,7 +175,11 @@ function onState(next) {
     narrate('ganador').then(() => { if (state?.phase === 'end' && narrates()) playSong('campeones'); });
   }
   if (prev?.phase === 'end' && next.phase !== 'end') stopSong();
-  if (c && c.n !== pc?.n) { sfx.flip(); narrate('cat_' + c.cat); }
+  if (c && c.n !== pc?.n) {
+    sfx.flip();
+    // en el teléfono que maneja el juego, la canción se presenta en hooks.songIntro
+    if (!(c.cat === 'cancion' && role !== 'guest')) narrate('cat_' + c.cat);
+  }
   if (next.toast && next.toast.n !== prev?.toast?.n && prev) {
     const tx = next.toast.text || '';
     showToast(next.toast, tx.includes('bloqueó') ? 'shield' : tx.includes('devolvió') ? 'mirror' : 'trap');
@@ -511,6 +524,7 @@ const CARD_VIEWS = {
   cancion(c) {
     const head = `<div class="round">Canción ${c.round} de 3</div>`;
     const isHostDev = role === 'local' || role === 'host';
+    if (c.stage === 'intro') return `${head}<div class="eq"><span></span><span></span><span></span><span></span></div><div class="hint">🎧 ¡Prepárense!</div>`;
     if (c.stage === 'loading') return `${head}<div class="eq"><span></span><span></span><span></span><span></span></div><div class="hint">Cargando canción…</div>`;
     if (c.stage === 'blocked') return `${head}<div class="hint">${esc(c.msg)}</div>
       ${isHostDev ? `<div class="actions"><button class="btn big primary" data-act="songPlay">▶ Reproducir</button><button class="btn ghost" data-act="songLocal">Saltar</button></div>` : '<p class="muted">El anfitrión tiene que tocar ▶</p>'}`;

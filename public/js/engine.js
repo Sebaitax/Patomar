@@ -22,7 +22,7 @@ export function defaultSettings() {
 }
 
 export class Game {
-  /** hooks: { change(state), music: {playRandom, pause, resume, stop} } */
+  /** hooks: { change(state), music: {playRandom, pause, resume, stop}, songIntro(): Promise } */
   constructor(mode, hooks, saved) {
     this.hooks = hooks;
     this.timers = {};
@@ -201,8 +201,13 @@ export class Game {
   draw_reto(card) { card.text = this.fill(this.fromPool('reto')); card.stage = 'ask'; }
   draw_hot(card) { card.text = this.fill(this.fromPool('hot')); card.stage = 'ask'; }
   draw_cancion(card) {
-    card.round = 1; card.stage = 'loading'; card.excluded = []; card.verdicts = {};
-    this.playSong(card);
+    card.round = 1; card.stage = 'intro'; card.excluded = []; card.verdicts = {};
+    // primero la presentación (narración + redoble) y recién después la música, para que no choquen
+    Promise.resolve(this.hooks.songIntro?.()).catch(() => {}).then(() => {
+      if (this.s.card !== card || card.stage !== 'intro') return;
+      this.playSong(card);
+      this.commit();
+    });
   }
 
   // ---- terminar carta y pasar turno

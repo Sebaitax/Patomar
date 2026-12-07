@@ -164,6 +164,27 @@ export const sfx = {
     tone(196, 0.25, 'square', 0.12); tone(1568, 0.5, 'sine', 0.08, 0.01); tone(2350, 0.35, 'sine', 0.05, 0.01);
     noise(0.08, 0.3, { filter: 'bandpass', freq: 3000, q: 2 });
   },
+  // "Adivina la canción": rasguño de DJ, redoble bajo la voz y platillo al cerrar
+  scratch(when = 0) {
+    noise(0.12, 0.55, { when, filter: 'bandpass', freq: 350, sweep: 2800, q: 5, fadeIn: 0.2 });
+    noise(0.16, 0.55, { when: when + 0.13, filter: 'bandpass', freq: 2600, sweep: 450, q: 5, fadeIn: 0.2 });
+  },
+  /** Redoble que va subiendo. Devuelve una función para detenerlo. */
+  roll() {
+    let n = 0;
+    const iv = setInterval(() => {
+      const v = Math.min(0.04 + n * 0.0025, 0.16); // bajo, para no tapar la voz
+      noise(0.07, v, { filter: 'bandpass', freq: 1900, q: 0.8 });
+      if (n % 2 === 0) tone(185, 0.06, 'triangle', v * 0.6);
+      n++;
+    }, 55);
+    return () => clearInterval(iv);
+  },
+  crash() {
+    tone(95, 0.45, 'sine', 0.35, 0, 45); // bombo
+    noise(0.25, 0.35, { filter: 'lowpass', freq: 400 });
+    noise(1.8, 0.32, { filter: 'highpass', freq: 3800 }); // platillo
+  },
   mirror() { tone(400, 0.18, 'sine', 0.16, 0, 1600); tone(1600, 0.22, 'sine', 0.14, 0.17, 400); },
   win() {
     [523, 659, 784, 659, 784, 1046].forEach((f, i) => tone(f, 0.2, 'triangle', 0.2, i * 0.13));

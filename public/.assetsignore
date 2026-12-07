@@ -1,0 +1,6 @@
+# Archivos que NO se suben a Cloudflare (npm run nube): el editor solo funciona en el PC.
+.assetsignore
+editor.html
+js/editor.js
+css/editor.css
+data/*.tmp

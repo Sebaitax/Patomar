@@ -5,7 +5,9 @@
   "description": "PaTomar - ¡El juego pa' tomar!",
   "scripts": {
     "start": "node server.js",
-    "publicar": "node publicar.js"
+    "publicar": "node publicar.js",
+    "nube": "npx wrangler@4 deploy",
+    "nube:probar": "npx wrangler@4 dev"
   },
   "engines": {
     "node": ">=18"

@@ -25,6 +25,21 @@ que funciona desde cualquier teléfono con internet (no hace falta estar en la m
 - El PC tiene que quedar **prendido** mientras juegan.
 - El anfitrión también debe entrar por ese link, para que el QR de la sala lo apunte bien.
 
+## Link fijo en Cloudflare (sin dejar el PC prendido)
+
+```bash
+npm run nube
+```
+
+Sube el juego a Cloudflare Workers (plan gratis) y queda en un link fijo
+`https://patomar.<tu-cuenta>.workers.dev`. Funcionan "Jugar en este teléfono" y "Crear sala";
+las salas viven en un Durable Object de Cloudflare (`cloudflare/worker.js`).
+- La primera vez pide iniciar sesión en Cloudflare (`npx wrangler login`).
+- Para actualizarlo (cartas nuevas, audios, etc.) vuelve a correr `npm run nube`.
+- El editor no funciona en la nube: edita en el PC con `npm start` → `/editor` y luego publica.
+- Probar la versión de Cloudflare en el PC antes de subir: `npm run nube:probar` (http://localhost:8787).
+- Lo que no se sube está en `public/.assetsignore`.
+
 ## Editar cartas, retos y preguntas
 
 Con el servidor corriendo, abre **http://localhost:3000/editor** en el PC.
@@ -44,6 +59,7 @@ Recarga el juego para ver los cambios. Por el link público (`npm run publicar`)
 | Archivo | Qué es |
 |---|---|
 | `server.js` | Servidor: sirve la web y reenvía mensajes entre teléfonos de una sala |
+| `cloudflare/worker.js`, `wrangler.toml` | Lo mismo, para Cloudflare (`npm run nube`) |
 | `public/data/contenido.json` | **Todo el contenido**: preguntas, retos, trivias, cartas trampa, puntos (se edita en `/editor`) |
 | `public/js/cards.js` | Carga `contenido.json` para el juego |
 | `public/editor.html`, `public/js/editor.js` | Editor web de contenido |

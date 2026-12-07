@@ -10,3 +10,4 @@ respaldos/
 Audios/
 # Canción de victoria: con derechos de autor, no se publica (ver public/audio/LEEME.md)
 public/audio/campeones.mp3
+.wrangler/

@@ -1,0 +1,19 @@
+# PaTomar en Cloudflare Workers (plan gratis). Publicar: npm run nube
+name = "patomar"
+main = "cloudflare/worker.js"
+compatibility_date = "2025-11-01"
+
+# Archivos del juego (public/). Lo que no se sube está en public/.assetsignore
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/editor", "/editor/", "/editor.html"]
+
+# Una "sala" = un Durable Object
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]

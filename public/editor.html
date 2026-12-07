@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#184568">
+  <title>PaTomar · Editor de contenido</title>
+  <link rel="icon" href="/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/editor.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" title="Ir al juego"><img src="/img/pato.png" alt=""><span>PaTomar <small>Editor</small></span></a>
+    <div id="status" class="status">Cargando…</div>
+    <div class="top-actions">
+      <button id="btnDescargar" class="btn ghost" title="Descargar una copia del contenido">⬇ Descargar</button>
+      <label class="btn ghost" title="Cargar un contenido.json descargado antes">⬆ Importar<input id="fileImport" type="file" accept=".json,application/json" hidden></label>
+      <button id="btnDescartar" class="btn ghost" disabled>↺ Descartar cambios</button>
+      <button id="btnGuardar" class="btn primary" disabled>💾 Guardar <kbd>Ctrl+S</kbd></button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav id="nav" class="nav"></nav>
+    <main id="main" class="main"></main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="/js/editor.js"></script>
+</body>
+</html>

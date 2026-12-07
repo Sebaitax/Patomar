@@ -47,10 +47,10 @@ function enqueue(c, msg) {
   flush(c);
 }
 
-function readBody(req) {
+function readBody(req, limit = 1e6) {
   return new Promise((resolve) => {
     let b = '';
-    req.on('data', (d) => { b += d; if (b.length > 1e6) req.destroy(); });
+    req.on('data', (d) => { b += d; if (b.length > limit) req.destroy(); });
     req.on('end', () => { try { resolve(JSON.parse(b || '{}')); } catch { resolve({}); } });
   });
 }
@@ -64,9 +64,99 @@ function toHost(room, msg) {
   enqueue(room.clients.get(room.hostId), msg);
 }
 
+// ---------------------------------------------------------------------
+//  Editor de contenido: guarda public/data/contenido.json
+// ---------------------------------------------------------------------
+const CONTENIDO = path.join(PUBLIC, 'data', 'contenido.json');
+const RESPALDOS = path.join(__dirname, 'respaldos');
+// Estas claves están amarradas al código del juego: se editan, pero no se agregan ni se borran.
+const CAT_KEYS = ['yonunca', 'toman', 'reto', 'probable', 'cultura', 'hot', 'trivia', 'bomba', 'cancion', 'regla', 'tragos', 'comodin'];
+const TRAP_KEYS = ['doble', 'salto', 'robo', 'trago', 'seco', 'espejo', 'escudo', 'paso', 'elijo'];
+const POINT_KEYS = ['reto', 'hot', 'triviaLocal', 'triviaFirst', 'triviaOk', 'cancion', 'bombaSurvive', 'comodinPts'];
+const PENALTY_KEYS = ['yonunca', 'toman', 'reto', 'hot', 'trivia', 'probable', 'cultura', 'regla', 'bomba', 'cancion', 'cancionNadie', 'tragos'];
+const TEXT_LISTS = ['YONUNCA', 'TOMAN', 'RETOS', 'PROBABLE', 'CULTURA', 'HOT', 'BOMBA', 'REGLAS'];
+
+function validarContenido(d) {
+  const err = [];
+  const obj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+  const txt = (v) => typeof v === 'string' && v.trim() !== '';
+  const int = (v, min = 0) => Number.isInteger(v) && v >= min;
+  const sameKeys = (o, keys, name) => {
+    if (!obj(o)) return err.push(`${name}: falta`), false;
+    const k = Object.keys(o);
+    if (k.length !== keys.length || !keys.every((x) => k.includes(x))) return err.push(`${name}: las claves no calzan`), false;
+    return true;
+  };
+  if (!obj(d)) return ['El contenido no es un objeto JSON'];
+
+  if (sameKeys(d.CATEGORIES, CAT_KEYS, 'Categorías'))
+    for (const [k, c] of Object.entries(d.CATEGORIES))
+      if (!obj(c) || !txt(c.name) || typeof c.emoji !== 'string' || !/^#[0-9a-f]{6}$/i.test(c.color || '')) err.push(`Categoría ${k}: nombre, emoji o color inválido`);
+  if (sameKeys(d.WEIGHTS, CAT_KEYS, 'Pesos')) {
+    if (!Object.values(d.WEIGHTS).every((w) => int(w))) err.push('Pesos: deben ser enteros ≥ 0');
+    else if (!Object.values(d.WEIGHTS).some((w) => w > 0)) err.push('Pesos: al menos una categoría debe tener peso > 0');
+  }
+  if (!Array.isArray(d.DRINKS) || !d.DRINKS.length || !d.DRINKS.every(txt)) err.push('Tragos (escala): debe haber al menos uno y ninguno vacío');
+  else if (sameKeys(d.PENALTY, PENALTY_KEYS, 'Castigos'))
+    for (const [k, r] of Object.entries(d.PENALTY))
+      if (!Array.isArray(r) || r.length !== 2 || !int(r[0]) || !int(r[1]) || r[0] > r[1] || r[1] >= d.DRINKS.length) err.push(`Castigo ${k}: rango inválido`);
+  if (sameKeys(d.LEVELS, ['suave', 'normal', 'pesado'], 'Niveles'))
+    for (const [k, l] of Object.entries(d.LEVELS)) if (!obj(l) || !txt(l.name) || typeof l.emoji !== 'string') err.push(`Nivel ${k}: inválido`);
+
+  for (const L of TEXT_LISTS)
+    if (!Array.isArray(d[L]) || !d[L].length) err.push(`${L}: debe tener al menos una carta`);
+    else d[L].forEach((t, i) => { if (!txt(t)) err.push(`${L} #${i + 1}: texto vacío`); });
+  if (!Array.isArray(d.TRAGOS) || !d.TRAGOS.length) err.push('TRAGOS: debe tener al menos una carta');
+  else d.TRAGOS.forEach((t, i) => { if (!(txt(t) || (obj(t) && txt(t.t) && typeof t.heavy === 'boolean'))) err.push(`TRAGOS #${i + 1}: inválida`); });
+  if (!Array.isArray(d.TRIVIA) || !d.TRIVIA.length) err.push('TRIVIA: debe tener al menos una pregunta');
+  else d.TRIVIA.forEach((q, i) => {
+    if (!obj(q) || !txt(q.q) || !Array.isArray(q.o) || q.o.length < 2 || q.o.length > 6 || !q.o.every(txt) || !int(q.a) || q.a >= q.o.length)
+      err.push(`TRIVIA #${i + 1}: pregunta, opciones o respuesta correcta inválida`);
+  });
+
+  if (sameKeys(d.TRAPS, TRAP_KEYS, 'Cartas trampa'))
+    for (const [k, t] of Object.entries(d.TRAPS))
+      if (!obj(t) || !txt(t.name) || typeof t.emoji !== 'string' || !int(t.cost) || !txt(t.desc) || !['player', 'cat', null].includes(t.target)) err.push(`Trampa ${k}: inválida`);
+  if (sameKeys(d.POINTS, POINT_KEYS, 'Puntos') && !Object.values(d.POINTS).every((v) => int(v))) err.push('Puntos: deben ser enteros ≥ 0');
+  if (typeof d.DEFAULT_PLAYLIST !== 'string') err.push('Playlist: inválida');
+
+  const extra = Object.keys(d).filter((k) => !['CATEGORIES', 'WEIGHTS', 'DRINKS', 'PENALTY', 'LEVELS', 'TRAGOS', 'TRIVIA', 'TRAPS', 'POINTS', 'DEFAULT_PLAYLIST', ...TEXT_LISTS].includes(k));
+  if (extra.length) err.push(`Claves desconocidas: ${extra.join(', ')}`);
+  return err;
+}
+
+function guardarContenido(d) {
+  fs.mkdirSync(RESPALDOS, { recursive: true });
+  const stamp = new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19);
+  if (fs.existsSync(CONTENIDO)) fs.copyFileSync(CONTENIDO, path.join(RESPALDOS, `contenido-${stamp}.json`));
+  const viejos = fs.readdirSync(RESPALDOS).filter((f) => f.startsWith('contenido-')).sort();
+  for (const f of viejos.slice(0, -30)) fs.unlinkSync(path.join(RESPALDOS, f)); // deja los últimos 30
+  const tmp = CONTENIDO + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify(d, null, 2) + '\n');
+  fs.renameSync(tmp, CONTENIDO);
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   const p = url.pathname;
+
+  if (p === '/editor' || p === '/editor/') {
+    res.writeHead(200, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-cache' });
+    return fs.createReadStream(path.join(PUBLIC, 'editor.html')).pipe(res);
+  }
+
+  if (p === '/api/contenido' && req.method === 'POST') {
+    // Solo desde este PC o la red local: por el link público (túnel de Cloudflare) no se puede guardar.
+    if (req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for'])
+      return json(res, 403, { errores: ['Por el link público no se puede editar. Abre el editor en el PC: http://localhost:' + PORT + '/editor'] });
+    // Cabecera propia: impide que otra página web guarde aquí a escondidas.
+    if (req.headers['x-patomar'] !== 'editor') return json(res, 403, { errores: ['Solicitud no permitida'] });
+    const body = await readBody(req, 5e6);
+    const errores = validarContenido(body);
+    if (errores.length) return json(res, 400, { errores });
+    try { guardarContenido(body); } catch (e) { return json(res, 500, { errores: ['No se pudo guardar: ' + e.message] }); }
+    return json(res, 200, { ok: true });
+  }
 
   if (p === '/api/create' && req.method === 'POST') {
     const body = await readBody(req);

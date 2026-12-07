@@ -2,7 +2,7 @@ import { Game } from './engine.js';
 import { CATEGORIES, TRAPS, POINTS, LEVELS } from './cards.js';
 import * as net from './net.js';
 import * as music from './music.js';
-import { sfx, say, unlock, prefs, setPref, vibrate } from './audio.js';
+import { sfx, say, unlock, prefs, setPref, setMuted, vibrate, playSong, stopSong } from './audio.js';
 
 const $app = document.getElementById('app');
 const $toast = document.getElementById('toast');
@@ -25,7 +25,8 @@ const isMine = (id) => role === 'local' || id === myId;
 // igual que Game.can(): solo el dueño; el anfitrión solo si ese teléfono está desconectado
 const canAct = (id) => role === 'local' || id === myId || (role === 'host' && P(id) && !P(id).online);
 const cur = () => state?.players[state.turn % Math.max(1, state.players.length)];
-const narrate = (k) => { if (role === 'guest' && !prefs.guestVoice) return; say(k); };
+const narrates = () => role !== 'guest' || prefs.guestVoice;
+const narrate = (k) => (narrates() ? say(k) : Promise.resolve());
 
 function dispatch(action) {
   sfx.tap();
@@ -129,7 +130,7 @@ async function buildLink(code) {
 }
 
 function exitToHome() {
-  net.disconnect(); music.stop(); game?.clearTimers(); clearTimeout(game?.attackTimer);
+  net.disconnect(); music.stop(); stopSong(); game?.clearTimers(); clearTimeout(game?.attackTimer);
   if (role === 'guest') localStorage.removeItem('pt_guest');
   role = null; game = null; state = null; ui.view = 'home'; ui.modal = null;
   history.replaceState(null, '', '/');
@@ -143,10 +144,33 @@ function onState(next) {
   state = next;
   const pc = prev?.card, c = next.card;
 
-  if (prev?.phase !== 'playing' && next.phase === 'playing') narrate('empieza');
-  if (next.phase === 'end' && prev?.phase !== 'end') { sfx.win(); narrate('ganador'); }
+  if (prev?.phase !== 'playing' && next.phase === 'playing') { if (prev) sfx.start(); narrate('empieza'); }
+  // jugadores que entran/salen del lobby
+  if (prev?.phase === 'lobby' && next.phase === 'lobby') {
+    if (next.players.length > prev.players.length) sfx.pop();
+    else if (next.players.length < prev.players.length) sfx.unpop();
+  }
+  // puntos: moneda si alguien sube, sonido de pérdida si alguien baja
+  if (prev?.phase === 'playing' && next.phase === 'playing') {
+    let up = false, down = false;
+    for (const p of next.players) {
+      const o = prev.players.find((x) => x.id === p.id);
+      if (o && p.pts > o.pts) up = true; else if (o && p.pts < o.pts) down = true;
+    }
+    if (up) sfx.coin(); else if (down) sfx.lose();
+    if (prev.turn !== next.turn && !c) sfx.turn();
+  }
+  if (next.phase === 'end' && prev?.phase !== 'end') {
+    sfx.win();
+    // "¡Tenemos ganador!" y luego la canción de victoria (donde suena la narración)
+    narrate('ganador').then(() => { if (state?.phase === 'end' && narrates()) playSong('campeones'); });
+  }
+  if (prev?.phase === 'end' && next.phase !== 'end') stopSong();
   if (c && c.n !== pc?.n) { sfx.flip(); narrate('cat_' + c.cat); }
-  if (next.toast && next.toast.n !== prev?.toast?.n && prev) showToast(next.toast);
+  if (next.toast && next.toast.n !== prev?.toast?.n && prev) {
+    const tx = next.toast.text || '';
+    showToast(next.toast, tx.includes('bloqueó') ? 'shield' : tx.includes('devolvió') ? 'mirror' : 'trap');
+  }
 
   if (role !== 'local' && prev && cur()?.id === myId && prev.turn !== next.turn && !c) vibrate([80, 60, 80]);
 
@@ -157,6 +181,7 @@ function onState(next) {
   if (c?.cat === 'bomba') {
     if (c.stage === 'live' && !bombIv) startTicking(c);
     if (c.stage === 'live' && c.holder !== pc?.holder && isMine(c.holder)) vibrate(60);
+    if (c.stage === 'live' && pc?.stage === 'live' && c.holder !== pc.holder) sfx.whoosh();
     if (c.stage === 'boom' && pc?.stage === 'live') { sfx.boom(); narrate('boom'); }
   }
   if (!(c?.cat === 'bomba' && c.stage === 'live')) { clearInterval(bombIv); bombIv = null; }
@@ -187,8 +212,8 @@ function startTicking(card) {
 }
 
 let toastT;
-function showToast(t) {
-  sfx.trap();
+function showToast(t, sound = 'trap') {
+  sfx[sound]?.();
   $toast.innerHTML = `<span class="toast-emoji">${t.emoji}</span><span>${esc(t.text)}</span>`;
   $toast.classList.add('show');
   clearTimeout(toastT);
@@ -228,7 +253,7 @@ function vHome() {
   try { guest = JSON.parse(localStorage.getItem('pt_guest')); if (Date.now() - guest.t > 12 * 3600e3) guest = null; } catch {}
   return `<div class="screen home">
     <div class="hero">
-      <img class="mascot" src="/img/pato.png" alt="Pato">
+      <img class="mascot" src="/img/pato.png" alt="Pato" data-act="quack">
       <h1 class="wordmark">PATOMAR</h1>
       <p class="tagline">¡El juego pa' tomar!</p>
     </div>
@@ -671,8 +696,9 @@ const ACTIONS = {
   },
   restart: () => { ui.modal = null; dispatch({ type: 'restart' }); },
   draw: () => { unlock(); dispatch({ type: 'draw' }); },
-  next: () => dispatch({ type: 'next' }),
-  resolve: (d) => dispatch({ type: 'resolve', ok: d.ok === '1' }),
+  next: () => { if (state?.card?.cat === 'tragos') sfx.clink(); dispatch({ type: 'next' }); },
+  resolve: (d) => { if (d.ok !== '1') sfx.clink(); dispatch({ type: 'resolve', ok: d.ok === '1' }); },
+  quack: () => { unlock(); sfx.quack(); },
   answer: (d) => dispatch({ type: 'answer', i: +d.i }),
   vote: (d) => dispatch({ type: 'vote', target: d.id }),
   reveal: () => dispatch({ type: 'reveal' }),
@@ -704,7 +730,7 @@ const ACTIONS = {
     catch { ACTIONS.copy(); }
   },
   copy: async () => {
-    try { await navigator.clipboard.writeText(ui.link); showToast({ text: 'Link copiado', emoji: '📋' }); }
+    try { await navigator.clipboard.writeText(ui.link); showToast({ text: 'Link copiado', emoji: '📋' }, 'pop'); }
     catch { prompt('Copia el link:', ui.link); }
   },
 };
@@ -715,6 +741,7 @@ $app.addEventListener('click', (e) => {
   if (!el) return;
   if (el.classList.contains('modal') && e.target.closest('[data-stop]')) return;
   if (el.disabled) return;
+  if (el.dataset.act !== 'quack') sfx.tap();
   ACTIONS[el.dataset.act]?.(el.dataset);
 });
 $app.addEventListener('keydown', (e) => {
@@ -732,12 +759,15 @@ $app.addEventListener('input', (e) => {
   if (e.target.id === 'nameInput') ui.name = e.target.value;
 });
 
-// relojes de cuenta regresiva
+// relojes de cuenta regresiva (pitido en los últimos 5 segundos)
+let lastBeep = '';
 function tickClocks() {
   for (const el of document.querySelectorAll('[data-deadline]')) {
     const s = Math.max(0, Math.ceil((+el.dataset.deadline - hostNow()) / 1000));
     el.textContent = `⏱ ${s}s`;
     el.classList.toggle('low', s <= 5);
+    const key = el.dataset.deadline + ':' + s;
+    if (s >= 1 && s <= 5 && key !== lastBeep) { lastBeep = key; sfx.count(s === 1); }
   }
 }
 setInterval(tickClocks, 250);
@@ -761,6 +791,24 @@ function drawQR(text) {
   }
   qrLib.then(() => { const b = document.getElementById('qr'); if (b) go(); }).catch(() => {});
 }
+
+// ===================================================================== botón de silencio
+const $mute = document.getElementById('muteBtn');
+function paintMute() {
+  $mute.textContent = prefs.muted ? '🔇' : '🔊';
+  $mute.classList.toggle('off', prefs.muted);
+  $mute.setAttribute('aria-label', prefs.muted ? 'Activar sonido' : 'Silenciar');
+  $mute.title = prefs.muted ? 'Activar sonido' : 'Silenciar todo';
+}
+$mute.addEventListener('click', () => {
+  unlock();
+  setMuted(!prefs.muted);
+  music.setMuted(prefs.muted);
+  paintMute();
+  if (!prefs.muted) sfx.pop();
+});
+music.setMuted(prefs.muted);
+paintMute();
 
 // ===================================================================== inicio
 const params = new URLSearchParams(location.search);

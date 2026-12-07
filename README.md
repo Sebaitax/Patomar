@@ -25,6 +25,14 @@ que funciona desde cualquier teléfono con internet (no hace falta estar en la m
 - El PC tiene que quedar **prendido** mientras juegan.
 - El anfitrión también debe entrar por ese link, para que el QR de la sala lo apunte bien.
 
+## Editar cartas, retos y preguntas
+
+Con el servidor corriendo, abre **http://localhost:3000/editor** en el PC.
+Ahí se agregan, editan y borran todas las cartas (Yo nunca, retos, trivia, etc.), y se ajustan
+la frecuencia de cada categoría, los castigos, las cartas trampa, los puntos y la playlist.
+Al guardar, se escribe `public/data/contenido.json` y queda un respaldo en `respaldos/`.
+Recarga el juego para ver los cambios. Por el link público (`npm run publicar`) no se puede editar.
+
 ## Modos
 
 - **Jugar en este teléfono**: se agregan nombres y se pasan el teléfono.
@@ -36,7 +44,9 @@ que funciona desde cualquier teléfono con internet (no hace falta estar en la m
 | Archivo | Qué es |
 |---|---|
 | `server.js` | Servidor: sirve la web y reenvía mensajes entre teléfonos de una sala |
-| `public/js/cards.js` | **Todo el contenido**: preguntas, retos, trivias, cartas trampa, puntos |
+| `public/data/contenido.json` | **Todo el contenido**: preguntas, retos, trivias, cartas trampa, puntos (se edita en `/editor`) |
+| `public/js/cards.js` | Carga `contenido.json` para el juego |
+| `public/editor.html`, `public/js/editor.js` | Editor web de contenido |
 | `public/js/engine.js` | Reglas del juego (corre en el teléfono anfitrión) |
 | `public/js/app.js` | Pantallas e interacción |
 | `public/js/audio.js` | Efectos de sonido y narración |

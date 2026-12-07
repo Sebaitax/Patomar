@@ -4,6 +4,7 @@ let ids = [];
 let listId = null;
 const usedIds = new Set();
 let lastErr = null;
+let muted = false;
 
 function loadApi() {
   if (apiPromise) return apiPromise;
@@ -87,6 +88,7 @@ export async function playRandom(list) {
     usedIds.add(vid);
     lastErr = null;
     player.setVolume(100);
+    if (muted) player.mute(); else player.unMute();
     player.loadVideoById({ videoId: vid, startSeconds: 25 + Math.floor(Math.random() * 40) });
     try {
       await waitPlaying(6000);
@@ -100,4 +102,9 @@ export async function playRandom(list) {
 
 export function pause() { try { player?.pauseVideo(); } catch {} }
 export function resume() { try { player?.playVideo(); } catch {} }
+/** Silenciar/activar la música (botón 🔇). */
+export function setMuted(m) {
+  muted = m;
+  try { m ? player?.mute() : player?.unMute(); } catch {}
+}
 export function stop() { try { player?.stopVideo(); } catch {} }

@@ -1,0 +1,1535 @@
+{
+  "CATEGORIES": {
+    "yonunca": {
+      "name": "Yo nunca nunca",
+      "emoji": "🙊",
+      "color": "#7c3aed"
+    },
+    "toman": {
+      "name": "Toman los…",
+      "emoji": "🍻",
+      "color": "#f59e0b"
+    },
+    "reto": {
+      "name": "Retos",
+      "emoji": "🔥",
+      "color": "#ef4444"
+    },
+    "probable": {
+      "name": "Es más probable que",
+      "emoji": "👉",
+      "color": "#0ea5e9"
+    },
+    "cultura": {
+      "name": "Cultura chupística",
+      "emoji": "🧠",
+      "color": "#10b981"
+    },
+    "hot": {
+      "name": "Pregunta hot",
+      "emoji": "🌶️",
+      "color": "#e11d48"
+    },
+    "trivia": {
+      "name": "Trivia",
+      "emoji": "❓",
+      "color": "#6366f1"
+    },
+    "bomba": {
+      "name": "La bomba",
+      "emoji": "💣",
+      "color": "#111827"
+    },
+    "cancion": {
+      "name": "Adivina la canción",
+      "emoji": "🎵",
+      "color": "#db2777"
+    },
+    "regla": {
+      "name": "Nueva regla",
+      "emoji": "📜",
+      "color": "#0d9488"
+    },
+    "tragos": {
+      "name": "¡A tomar!",
+      "emoji": "🥃",
+      "color": "#b45309"
+    },
+    "comodin": {
+      "name": "¡Comodín!",
+      "emoji": "🃏",
+      "color": "#eab308"
+    }
+  },
+  "WEIGHTS": {
+    "yonunca": 14,
+    "toman": 12,
+    "reto": 12,
+    "probable": 10,
+    "cultura": 7,
+    "hot": 9,
+    "trivia": 9,
+    "bomba": 6,
+    "cancion": 6,
+    "regla": 4,
+    "comodin": 5,
+    "tragos": 11
+  },
+  "DRINKS": [
+    "1 trago",
+    "2 tragos",
+    "3 tragos",
+    "medio vaso",
+    "un shot 🥃",
+    "vaso al seco"
+  ],
+  "PENALTY": {
+    "yonunca": [
+      0,
+      1
+    ],
+    "toman": [
+      0,
+      2
+    ],
+    "reto": [
+      1,
+      3
+    ],
+    "hot": [
+      1,
+      3
+    ],
+    "trivia": [
+      0,
+      2
+    ],
+    "probable": [
+      1,
+      2
+    ],
+    "cultura": [
+      0,
+      2
+    ],
+    "regla": [
+      0,
+      1
+    ],
+    "bomba": [
+      3,
+      5
+    ],
+    "cancion": [
+      0,
+      1
+    ],
+    "cancionNadie": [
+      0,
+      0
+    ],
+    "tragos": [
+      0,
+      3
+    ]
+  },
+  "LEVELS": {
+    "suave": {
+      "name": "Suave",
+      "emoji": "🍼"
+    },
+    "normal": {
+      "name": "Normal",
+      "emoji": "🍺"
+    },
+    "pesado": {
+      "name": "Pesado",
+      "emoji": "💀"
+    }
+  },
+  "TRAGOS": [
+    "{J} toma {T}",
+    "{J} regala {T} a quien quiera",
+    "{J} reparte 5 tragos entre los que quiera",
+    "{J} reparte 3 tragos: uno a cada persona distinta",
+    "{J} y {OTRO} toman {T}",
+    "{OTRO} le regala {T} a {J}",
+    "{J} elige a alguien que tome {T}",
+    "Todos toman {T}. ¡Salud! 🍻",
+    "Brindis: todos chocan vasos, miran a los ojos y toman {T} 🥂",
+    "El último en levantar la mano toma {T} ✋",
+    "El último en tocarse la nariz toma {T} 👃",
+    "El más joven del grupo toma {T}",
+    "El mayor del grupo regala {T}",
+    "El que tenga el vaso más lleno toma {T}",
+    "El que tenga el vaso más vacío se sirve y regala {T}",
+    "Los que están de pie toman {T}",
+    "El que llegó último a la junta toma {T}",
+    "Los que están a los lados de {J} toman {T}",
+    "{J} toma {T} con la mano que no usa",
+    "{J} elige un compañero de copete: hasta tu próximo turno, cuando uno toma, el otro también 🤝",
+    "Cascada 🌊: empieza {J} y nadie puede parar de tomar hasta que pare el de su derecha",
+    "Piedra, papel o tijera entre {J} y {OTRO}: el que pierde toma {T}",
+    "Pulseada entre {J} y {OTRO}: el que pierde toma {T} 💪",
+    "Miradas: {J} y {OTRO} se miran fijo. El primero que se ríe toma {T}",
+    "Los que tengan el celular en la mano ahora mismo toman {T} 📱",
+    "El último en decir \"¡salud, pato!\" toma {T} 🦆",
+    "Todos los que hayan ido al baño en la última hora toman {T}",
+    "{J} elige a su \"víctima\": cada vez que {J} tome, esa persona toma también (hasta el próximo turno)",
+    "Ronda: cada uno dice un brindis. El que se demore más toma {T}",
+    "Gallito: {J} reta a quien quiera a un cachipún. El que pierde toma {T}",
+    "El que esté más lejos de {J} toma {T}",
+    "Los que tengan el vaso en la mano toman {T}",
+    "El primero en tocar el suelo se salva. El último toma {T}",
+    "Votación rápida: el más curao del grupo toma… ¡agua! 💧 (y el resto toma {T})",
+    "{J} toma {T} y elige quién saca la próxima carta",
+    "Los que tengan la misma bebida que {J} toman {T}",
+    {
+      "t": "Shot para {J} y para el que tenga menos puntos 🥃",
+      "heavy": true
+    },
+    {
+      "t": "El que tenga más puntos se toma un shot por ir ganando 👑🥃",
+      "heavy": true
+    },
+    {
+      "t": "Cascada de shots: {J} y los dos de al lado 🥃",
+      "heavy": true
+    },
+    {
+      "t": "{J} se toma un shot 🥃",
+      "heavy": true
+    },
+    {
+      "t": "{J}: vaso al seco 🍺",
+      "heavy": true
+    },
+    {
+      "t": "{J} regala un shot a quien quiera 🥃",
+      "heavy": true
+    },
+    {
+      "t": "{J} elige a alguien que tome al seco",
+      "heavy": true
+    },
+    {
+      "t": "Ronda de shots: todos un shot 🥃🥃🥃",
+      "heavy": true
+    },
+    {
+      "t": "{J} y {OTRO}: brazo con brazo y al seco 💞",
+      "heavy": true
+    }
+  ],
+  "YONUNCA": [
+    "Yo nunca nunca me he quedado dormido en un carrete",
+    "Yo nunca nunca he stalkeado a mi ex",
+    "Yo nunca nunca he mandado un mensaje al grupo equivocado",
+    "Yo nunca nunca he vomitado en un carrete",
+    "Yo nunca nunca me he hecho el enfermo para no ir a la pega",
+    "Yo nunca nunca he besado a alguien de este grupo",
+    "Yo nunca nunca he llorado viendo una película animada",
+    "Yo nunca nunca he mentido sobre mi edad",
+    "Yo nunca nunca me he caído en la calle estando curao",
+    "Yo nunca nunca he hecho un perreo hasta el piso",
+    "Yo nunca nunca he dejado en visto a alguien de esta mesa",
+    "Yo nunca nunca he pedido Uber y me he arrepentido del precio",
+    "Yo nunca nunca he usado la tarjeta de mis papás sin permiso",
+    "Yo nunca nunca me he colado en una fiesta sin invitación",
+    "Yo nunca nunca he tenido un crush con el pololo/a de un amigo/a",
+    "Yo nunca nunca he hablado mal de alguien que está aquí",
+    "Yo nunca nunca me he despertado sin saber cómo llegué a la casa",
+    "Yo nunca nunca he cantado en un karaoke sin que nadie me lo pida",
+    "Yo nunca nunca he revisado el celular de mi pareja",
+    "Yo nunca nunca he tirado la talla en un funeral",
+    "Yo nunca nunca me he comido un completo a las 5 de la mañana",
+    "Yo nunca nunca he terminado con alguien por WhatsApp",
+    "Yo nunca nunca he fingido que me gustaba un regalo",
+    "Yo nunca nunca he dicho \"esta es la última\" y no lo era",
+    "Yo nunca nunca he tenido una cuenta falsa en redes sociales",
+    "Yo nunca nunca me he quedado pegado en un ascensor",
+    "Yo nunca nunca he manejado sin licencia",
+    "Yo nunca nunca he ido a trabajar con caña",
+    "Yo nunca nunca me he enamorado por Instagram",
+    "Yo nunca nunca he mandado un audio de más de 5 minutos",
+    "Yo nunca nunca me he dado un beso con alguien cuyo nombre no recuerdo",
+    "Yo nunca nunca he hecho ghosting",
+    "Yo nunca nunca he tomado directo de la botella en una fiesta ajena",
+    "Yo nunca nunca me he echado la culpa de algo que hizo otro",
+    "Yo nunca nunca he usado ropa de otra persona sin decirle",
+    "Yo nunca nunca he mentido en un \"yo nunca nunca\"",
+    "Yo nunca nunca me he quedado dormido en el transporte público y me he pasado de parada",
+    "Yo nunca nunca he fingido una llamada para escapar de una conversación",
+    "Yo nunca nunca he ido a una cita a ciegas",
+    "Yo nunca nunca he tenido una app de citas instalada",
+    "Yo nunca nunca he hecho match con alguien conocido",
+    "Yo nunca nunca he vuelto con un ex",
+    "Yo nunca nunca me he metido a una piscina con ropa",
+    "Yo nunca nunca he perdido el celular en un carrete",
+    "Yo nunca nunca he llegado a la casa con el sol arriba",
+    "Yo nunca nunca he dicho \"te amo\" sin sentirlo",
+    "Yo nunca nunca he hablado con mi ex estando con otra persona",
+    "Yo nunca nunca me he quedado sin plata a mitad de mes",
+    "Yo nunca nunca he pedido plata prestada y no la he devuelto",
+    "Yo nunca nunca me he tomado una foto con un famoso",
+    "Yo nunca nunca me he hecho el dormido para no hacer algo",
+    "Yo nunca nunca he dado un beso en el primer carrete con alguien",
+    "Yo nunca nunca he borrado un mensaje antes de que lo lean",
+    "Yo nunca nunca he dejado plantado a alguien",
+    "Yo nunca nunca he comido algo que se cayó al suelo",
+    "Yo nunca nunca he hecho trampa en una prueba",
+    "Yo nunca nunca he tenido una pelea en un grupo de WhatsApp",
+    "Yo nunca nunca me he salido de un grupo de WhatsApp por pelea",
+    "Yo nunca nunca he espiado el celular de alguien de esta mesa",
+    "Yo nunca nunca he tenido un crush con un profesor o profesora",
+    "Yo nunca nunca me he dormido en una clase o reunión",
+    "Yo nunca nunca he tomado algo que no sabía qué era",
+    "Yo nunca nunca he llorado por alguien que no lo merecía",
+    "Yo nunca nunca he hecho un carrete en la casa de mis papás sin que supieran",
+    "Yo nunca nunca me he caído bailando",
+    "Yo nunca nunca he mandado una nota de voz llorando",
+    "Yo nunca nunca he dicho que estaba llegando cuando recién me estaba duchando",
+    "Yo nunca nunca he cantado una canción con la letra mal por años",
+    "Yo nunca nunca he besado a dos personas en la misma noche",
+    "Yo nunca nunca he tenido un apodo vergonzoso",
+    "Yo nunca nunca he gastado más de 50 lucas en un solo carrete",
+    "Yo nunca nunca me he arrancado de pagar una cuenta",
+    "Yo nunca nunca he ido al médico por algo que pasó curao",
+    "Yo nunca nunca me he olvidado del cumpleaños de mi mejor amigo/a",
+    "Yo nunca nunca he contado un secreto que me pidieron guardar"
+  ],
+  "TOMAN": [
+    "Toman los hombres 🍺",
+    "Toman las mujeres 🍷",
+    "Toman los que andan con algo negro puesto",
+    "Toman los que tienen el pelo largo",
+    "Toman los que andan con calcetines blancos",
+    "Toman los que tienen polera de algún color rojo",
+    "Toman los que andan con ropa interior negra (honestidad ante todo)",
+    "Toman los que tienen tatuajes",
+    "Toman los que andan con zapatillas",
+    "Toman los solteros",
+    "Toman los que tienen polola o pololo",
+    "Toman los que tienen menos del 30% de batería",
+    "Toman los que nacieron en invierno",
+    "Toman los que usan lentes",
+    "Toman los que llegaron tarde hoy",
+    "Toman los que tienen barba",
+    "Toman los que tienen las uñas pintadas",
+    "Toman los que son de Colo-Colo ⚪⚫",
+    "Toman los que son de la U 🔵🔴",
+    "Toman los que son de la Católica",
+    "Toman los que no han tomado en las últimas 3 rondas",
+    "Toman los que tienen hermanos mayores",
+    "Toman los hijos únicos",
+    "Toman los que tienen mascota",
+    "Toman los que tienen el celular sin funda",
+    "Toman los que andan con jeans",
+    "Toman los que tienen piercings",
+    "Toman los que están a la derecha de {J}",
+    "Toman todos menos {J}",
+    "Toma {J} y elige a alguien que tome con él/ella",
+    "Toman los que tienen nombre que empieza con vocal",
+    "Toman los que andan con algo prestado",
+    "Toman los que tienen ropa interior de color",
+    "Toman los que han ido a un matrimonio este año",
+    "Toman los que trabajan en oficina",
+    "Toman los que son Tauro, Leo o Escorpio ♉♌♏",
+    "Toman los que tienen el pelo teñido",
+    "Toman los que andan con jockey o gorro",
+    "Toman los que andan con algo blanco puesto",
+    "Toman los que andan con algo azul",
+    "Toman los que andan con camisa",
+    "Toman los que andan con poleron",
+    "Toman los que andan con chaqueta puesta",
+    "Toman los que andan con pantalón corto o falda",
+    "Toman los que andan con aros",
+    "Toman los que andan con reloj",
+    "Toman los que andan con anillo",
+    "Toman los que andan con cadena o collar",
+    "Toman los que tienen el pelo corto",
+    "Toman los que tienen el pelo rizado",
+    "Toman los que tienen ojos claros",
+    "Toman los que miden más de 1,75",
+    "Toman los que tienen iPhone 🍎",
+    "Toman los que tienen Android 🤖",
+    "Toman los que tienen el fondo de pantalla con una foto de su pareja",
+    "Toman los que tienen más de 1.000 fotos en el celular",
+    "Toman los que tienen auto",
+    "Toman los que viven solos",
+    "Toman los que todavía viven con sus papás",
+    "Toman los que estudian",
+    "Toman los que trabajan desde la casa",
+    "Toman los que nacieron fuera de Santiago",
+    "Toman los que nacieron en verano",
+    "Toman los que están de cumpleaños este mes 🎂",
+    "Toman los que son zurdos",
+    "Toman los que han viajado fuera de Chile este año ✈️",
+    "Toman los que no han comido nada hoy",
+    "Toman los que tienen hambre ahora mismo",
+    "Toman los que están tomando piscola",
+    "Toman los que están tomando cerveza",
+    "Toman los que están tomando algo que no es alcohol (¡a cambiarlo!)",
+    "Toman los que tienen un ex en este carrete",
+    "Toman los que conocen a todos los de este grupo desde hace más de 5 años",
+    "Toman los que nunca han venido a esta casa antes",
+    "Toman los que tienen el WhatsApp con más de 100 chats sin leer",
+    "Toman los que tienen las zapatillas sucias",
+    "Toman los que andan con calcetines de color",
+    "Toman los que se cortaron el pelo este mes"
+  ],
+  "RETOS": [
+    "{J}: imita a alguien del grupo hasta que adivinen quién es",
+    "{J}: habla con acento argentino hasta tu próximo turno",
+    "{J}: deja que {OTRO} publique una historia desde tu Instagram",
+    "{J}: llama a alguien de tus contactos y cántale cumpleaños feliz",
+    "{J}: haz 15 sentadillas mientras todos cuentan",
+    "{J}: muéstrale al grupo tu última foto de la galería",
+    "{J}: deja que el grupo lea tu último mensaje enviado",
+    "{J}: baila sin música durante 30 segundos",
+    "{J}: di un piropo de obra a {OTRO}",
+    "{J}: cuenta tu peor cita en menos de 1 minuto",
+    "{J}: intercambia una prenda con {OTRO}",
+    "{J}: haz el ruido de 3 animales y que adivinen cuáles son",
+    "{J}: escríbele \"te extraño 🥺\" a la tercera persona de tus chats",
+    "{J}: deja que {OTRO} te haga un peinado",
+    "{J}: haz una declaración de amor dramática a la botella más cercana",
+    "{J}: habla solo cantando hasta tu próximo turno",
+    "{J}: cuenta un chiste. Si nadie se ríe, tomas doble",
+    "{J}: imita a un político chileno famoso",
+    "{J}: haz una plancha de 30 segundos",
+    "{J}: muestra tu historial de búsqueda de YouTube",
+    "{J}: deja que {OTRO} te mande un audio desde tu celular a quien quiera",
+    "{J}: di 5 cosas que te gustan de {OTRO} sin repetir",
+    "{J}: actúa como mesero y sírvele a todos un trago",
+    "{J}: haz tu mejor paso prohibido de cueca",
+    "{J}: narra lo que está pasando como si fuera un partido de fútbol",
+    "{J}: cuenta algo que nunca le has contado a este grupo",
+    "{J}: llama a tu mamá y dile que la quieres (en altavoz)",
+    "{J}: imita a {OTRO} durante un minuto",
+    "{J}: habla como robot hasta tu próximo turno 🤖",
+    "{J}: di el abecedario al revés en menos de 30 segundos",
+    "{J}: cuenta hasta 20 saltándote los números con 3",
+    "{J}: haz 10 flexiones (o toma doble)",
+    "{J}: canta el coro de una canción que elija {OTRO}",
+    "{J}: hazle un masaje de hombros a {OTRO} por 30 segundos",
+    "{J}: deja que {OTRO} revise tus últimos 5 \"me gusta\" en Instagram",
+    "{J}: lee en voz alta el último mensaje que te mandó tu mamá",
+    "{J}: muestra tu tiempo en pantalla de esta semana",
+    "{J}: dile algo bonito a cada persona del grupo",
+    "{J}: imita a un animal hasta que alguien lo adivine",
+    "{J}: haz un tutorial de maquillaje imaginario de 30 segundos",
+    "{J}: haz de presentador de noticias y anuncia lo último que pasó en este carrete 📺",
+    "{J}: inventa un rap de 4 líneas sobre {OTRO} 🎤",
+    "{J}: haz un brindis épico de 30 segundos para el grupo",
+    "{J}: quédate en una pata hasta tu próximo turno (si te caes, tomas)",
+    "{J}: haz que alguien se ría en menos de 30 segundos. Si no, tomas",
+    "{J}: actúa una escena de teleserie con {OTRO}",
+    "{J}: pon la última canción que escuchaste y báilala",
+    "{J}: manda un sticker al último grupo de WhatsApp que tengas",
+    "{J}: deja que {OTRO} elija tu foto de perfil por 24 horas",
+    "{J}: haz una pose de modelo y que {OTRO} te saque una foto",
+    "{J}: tómate el trago sin manos 🙌",
+    "{J}: di 3 trabalenguas sin equivocarte",
+    "{J}: escríbele \"¿qué onda?\" a la última persona con la que hablaste hace más de un año",
+    "{J}: mantén contacto visual con {OTRO} 30 segundos sin reírte",
+    "{J}: cuenta tu momento más vergonzoso del colegio",
+    "{J}: haz una imitación de tu profesor/a o jefe/a más pesado/a",
+    "{J}: deja que el grupo te ponga un apodo para el resto de la noche",
+    "{J}: anda a buscar algo para comer para todos 🍟"
+  ],
+  "PROBABLE": [
+    "¿Quién es más probable que termine llorando hoy?",
+    "¿Quién es más probable que se case primero?",
+    "¿Quién es más probable que le escriba a su ex esta noche?",
+    "¿Quién es más probable que se quede dormido primero?",
+    "¿Quién es más probable que termine en la cárcel?",
+    "¿Quién es más probable que se haga millonario?",
+    "¿Quién es más probable que se pierda en su propia ciudad?",
+    "¿Quién es más probable que sobreviva a un apocalipsis zombie?",
+    "¿Quién es más probable que se vuelva famoso en TikTok?",
+    "¿Quién es más probable que tenga un hijo sin planearlo?",
+    "¿Quién es más probable que se olvide del cumpleaños de su pareja?",
+    "¿Quién es más probable que pelee en un carrete?",
+    "¿Quién es más probable que se vaya a vivir afuera?",
+    "¿Quién es más probable que sea infiel?",
+    "¿Quién es más probable que se coma la comida de otro del refri?",
+    "¿Quién es más probable que llegue tarde a su propio matrimonio?",
+    "¿Quién es más probable que mande un mensaje del que se arrepienta mañana?",
+    "¿Quién es más probable que se haga un tatuaje del que se arrepienta?",
+    "¿Quién es más probable que termine bailando arriba de la mesa?",
+    "¿Quién es más probable que tenga una doble vida?",
+    "¿Quién es más probable que se enamore de alguien en esta fiesta?",
+    "¿Quién es más probable que pague la cuenta sin que nadie se dé cuenta?",
+    "¿Quién es más probable que sea el primero en vomitar hoy?",
+    "¿Quién es más probable que se meta a una secta?",
+    "¿Quién es más probable que se quede pegado en el baño de la fiesta?",
+    "¿Quién es más probable que pierda el celular esta noche?",
+    "¿Quién es más probable que termine durmiendo en el sillón?",
+    "¿Quién es más probable que se ponga a llorar con una canción?",
+    "¿Quién es más probable que le pida el número a un desconocido hoy?",
+    "¿Quién es más probable que sea el último en irse del carrete?",
+    "¿Quién es más probable que tenga más ex?",
+    "¿Quién es más probable que vuelva con su ex?",
+    "¿Quién es más probable que se gane el Kino y no le cuente a nadie?",
+    "¿Quién es más probable que se haga vegano/a?",
+    "¿Quién es más probable que termine viviendo en el campo?",
+    "¿Quién es más probable que se olvide de dónde dejó el auto?",
+    "¿Quién es más probable que se ría en un momento serio?",
+    "¿Quién es más probable que sobreviva solo/a en una isla?",
+    "¿Quién es más probable que tenga 10 gatos de viejo/a?",
+    "¿Quién es más probable que termine siendo el jefe de todos?",
+    "¿Quién es más probable que se convierta en influencer?",
+    "¿Quién es más probable que salga en las noticias?",
+    "¿Quién es más probable que le escriba a alguien de esta mesa mañana?",
+    "¿Quién es más probable que aparezca en un reality?",
+    "¿Quién es más probable que se coma lo que se cayó al suelo?",
+    "¿Quién es más probable que pierda las llaves de su casa?",
+    "¿Quién es más probable que se duerma en el cine?",
+    "¿Quién es más probable que tenga el historial de búsqueda más raro?",
+    "¿Quién es más probable que se case en Las Vegas?",
+    "¿Quién es más probable que cante en el karaoke sin que nadie le pida?",
+    "¿Quién es más probable que se pelee con un garzón?",
+    "¿Quién es más probable que tenga un crush secreto en este grupo?",
+    "¿Quién es más probable que mande un audio curao hoy?",
+    "¿Quién es más probable que se arrepienta de esta noche mañana?"
+  ],
+  "CULTURA": [
+    "Marcas de cerveza",
+    "Marcas de pisco",
+    "Comunas de Santiago",
+    "Equipos de fútbol chilenos",
+    "Cantantes de reggaetón",
+    "Personajes de Los Simpson",
+    "Países de Sudamérica y sus capitales",
+    "Marcas de autos",
+    "Tragos que lleven ron",
+    "Jugadores de la Roja",
+    "Teleseries chilenas",
+    "Películas de Disney",
+    "Frutas",
+    "Comidas típicas chilenas",
+    "Apps del celular",
+    "Cosas que hay en un carrete",
+    "Palabras que rimen con \"pato\"",
+    "Marcas de ropa",
+    "Animales que vuelan",
+    "Superhéroes de Marvel",
+    "Cosas que se dicen en una pelea de pareja",
+    "Ciudades de Chile",
+    "Chilenismos",
+    "Excusas para no ir a la pega",
+    "Marcas de vino",
+    "Series de Netflix",
+    "Canciones de Bad Bunny",
+    "Cosas que se compran en un Oxxo / Big John",
+    "Partes del cuerpo con 4 letras",
+    "Nombres de mujer que terminen en \"a\"",
+    "Marcas de bebidas",
+    "Tragos que lleven vodka",
+    "Cantantes chilenos",
+    "Bandas de rock",
+    "Canciones de cumbia",
+    "Personajes de Harry Potter",
+    "Películas de terror",
+    "Marcas de celulares",
+    "Países de Europa",
+    "Capitales del mundo",
+    "Equipos de fútbol europeos",
+    "Futbolistas famosos",
+    "Cosas que hay en un baño",
+    "Cosas que se llevan a un asado",
+    "Cortes de carne",
+    "Sabores de helado",
+    "Marcas de papas fritas o snacks",
+    "Personajes de Dragon Ball",
+    "Pokémon",
+    "Instrumentos musicales",
+    "Deportes olímpicos",
+    "Profesiones",
+    "Animales del mar",
+    "Estaciones del Metro de Santiago",
+    "Supermercados y tiendas de Chile",
+    "Cosas que se dicen cuando uno anda curao",
+    "Excusas para llegar tarde",
+    "Reggaetoneros",
+    "Nombres de hombre que empiecen con M",
+    "Marcas de zapatillas",
+    "Cosas rojas",
+    "Cosas que se hacen el 18 de septiembre",
+    "Programas de la tele chilena",
+    "Palabras que terminen en \"-ción\"",
+    "Videojuegos",
+    "Cosas que dan miedo"
+  ],
+  "HOT": [
+    "¿Cuál es el lugar más raro donde has tenido intimidad?",
+    "¿Con quién de este grupo tendrías una cita?",
+    "¿Qué es lo primero que te fijas en una persona?",
+    "¿Has tenido un sueño subido de tono con alguien conocido?",
+    "¿Cuál es tu mayor fantasía que puedas contar aquí?",
+    "¿Cuál es la cosa más atrevida que has hecho por alguien?",
+    "¿Te has enamorado de un amigo o amiga? ¿De quién?",
+    "¿Cuál ha sido tu peor beso y por qué?",
+    "¿Qué es lo más vergonzoso que te ha pasado en una cita?",
+    "¿Alguna vez has mandado una foto atrevida? ¿Te arrepientes?",
+    "Del 1 al 10, ¿qué tan bueno/a crees que besas?",
+    "¿Cuál es tu tipo ideal? Descríbelo sin decir nombres",
+    "¿Le has sido infiel a alguien o has sido \"el otro\"?",
+    "¿Qué es lo que más te prende de una persona?",
+    "¿Has besado a alguien del mismo sexo?",
+    "¿Cuál es la canción que usarías para un momento romántico?",
+    "¿Cuántas personas de este grupo has besado?",
+    "¿Qué es lo más loco que has hecho en un carrete?",
+    "Cuenta tu primer beso con detalles",
+    "¿Qué harías si tu ex aparece en esta fiesta?",
+    "¿Con qué famoso/a chileno/a te casarías?",
+    "¿Has stalkeado a alguien de este grupo?",
+    "¿Cuál es tu red flag más grande?",
+    "¿Qué es lo más atrevido que tienes en el celular ahora mismo? (no hace falta mostrarlo)",
+    "¿A quién de este grupo le darías un beso ahora mismo?",
+    "¿Cuál ha sido tu mejor cita?",
+    "¿Qué es lo que nunca le contarías a tus papás?",
+    "¿Has tenido un \"amigo con ventaja\"?",
+    "¿Cuál es la mentira más grande que le has dicho a una pareja?",
+    "¿Qué parte del cuerpo te gusta más de ti?",
+    "¿Te gusta alguien en este momento? ¿Está aquí?",
+    "¿Has besado a alguien en el primer encuentro?",
+    "¿Te has enamorado de dos personas a la vez?",
+    "¿Cuál es tu peor experiencia en una app de citas?",
+    "¿Qué es lo más romántico que has hecho por alguien?",
+    "¿Qué es lo más cursi que has dicho?",
+    "¿Con quién de tus ex volverías?",
+    "¿Qué te haría terminar con alguien al tiro?",
+    "Nombra 3 personas famosas con las que tendrías algo",
+    "¿Cuál es el piropo más malo que te han dicho?",
+    "¿Has tenido un encuentro en un auto?",
+    "¿Prefieres luces prendidas o apagadas?",
+    "¿Qué es lo que más te avergüenza de tu pasado amoroso?",
+    "¿Alguna vez te han pillado en algo que no debías?",
+    "¿Qué le dirías a tu primer amor si lo vieras hoy?",
+    "¿Le has escrito a alguien solo porque andabas curao/a?",
+    "Del 1 al 10, ¿qué tan celoso/a eres?"
+  ],
+  "TRIVIA": [
+    {
+      "q": "¿De qué fruta se hace el pisco?",
+      "o": [
+        "Manzana",
+        "Uva",
+        "Pera",
+        "Durazno"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿En qué año ganó Chile su primera Copa América?",
+      "o": [
+        "2007",
+        "2015",
+        "2016",
+        "1991"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Cuál es el trago nacional de Perú y Chile (y se pelean por él)?",
+      "o": [
+        "Terremoto",
+        "Piscola",
+        "Pisco sour",
+        "Mojito"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Qué lleva un terremoto?",
+      "o": [
+        "Vino blanco, helado de piña y granadina",
+        "Cerveza y limón",
+        "Pisco y Coca-Cola",
+        "Ron y menta"
+      ],
+      "a": 0
+    },
+    {
+      "q": "¿Cuál es la capital de Australia?",
+      "o": [
+        "Sídney",
+        "Melbourne",
+        "Canberra",
+        "Perth"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Cuántos grados tiene aprox. un pisco de 35°?",
+      "o": [
+        "35% de alcohol",
+        "3,5% de alcohol",
+        "53% de alcohol",
+        "0,35% de alcohol"
+      ],
+      "a": 0
+    },
+    {
+      "q": "¿Qué país inventó la cerveza (registros más antiguos)?",
+      "o": [
+        "Alemania",
+        "Bélgica",
+        "Mesopotamia (Irak)",
+        "Irlanda"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Cuál es el río más caudaloso del mundo?",
+      "o": [
+        "Amazonas",
+        "Nilo",
+        "Yangtsé",
+        "Misisipi"
+      ],
+      "a": 0
+    },
+    {
+      "q": "¿Cuántos jugadores tiene un equipo de fútbol en cancha?",
+      "o": [
+        "10",
+        "11",
+        "12",
+        "9"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Quién canta \"Gasolina\"?",
+      "o": [
+        "Don Omar",
+        "Daddy Yankee",
+        "Wisin",
+        "Tego Calderón"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Cuál es el planeta más grande del sistema solar?",
+      "o": [
+        "Saturno",
+        "Júpiter",
+        "Neptuno",
+        "Tierra"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Cuál es el cerro más famoso de Santiago?",
+      "o": [
+        "Cerro Santa Lucía",
+        "Cerro San Cristóbal",
+        "Cerro Manquehue",
+        "Cerro Renca"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Qué cepa es considerada emblema de Chile?",
+      "o": [
+        "Malbec",
+        "Carménère",
+        "Merlot",
+        "Tannat"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿En qué región está San Pedro de Atacama?",
+      "o": [
+        "Tarapacá",
+        "Atacama",
+        "Antofagasta",
+        "Coquimbo"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Cuántos huesos tiene el cuerpo humano adulto?",
+      "o": [
+        "206",
+        "186",
+        "226",
+        "196"
+      ],
+      "a": 0
+    },
+    {
+      "q": "¿Qué significa \"al seco\"?",
+      "o": [
+        "Tomar sin hielo",
+        "Tomarse todo de una",
+        "Tomar sin bebida",
+        "Tomar despacio"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Cuál es el idioma más hablado del mundo (nativos)?",
+      "o": [
+        "Inglés",
+        "Español",
+        "Chino mandarín",
+        "Hindi"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Quién pintó la Mona Lisa?",
+      "o": [
+        "Miguel Ángel",
+        "Rafael",
+        "Da Vinci",
+        "Picasso"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Cuál de estas NO es una cerveza chilena?",
+      "o": [
+        "Kunstmann",
+        "Austral",
+        "Escudo",
+        "Quilmes"
+      ],
+      "a": 3
+    },
+    {
+      "q": "¿Qué Premio Nobel chilena escribió \"Desolación\"?",
+      "o": [
+        "Isabel Allende",
+        "Gabriela Mistral",
+        "Violeta Parra",
+        "Marcela Paz"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Qué tiene más alcohol?",
+      "o": [
+        "Cerveza",
+        "Vino",
+        "Vodka",
+        "Sidra"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿En qué año llegó el hombre a la Luna?",
+      "o": [
+        "1965",
+        "1969",
+        "1972",
+        "1959"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Cuál es la isla chilena con los moáis?",
+      "o": [
+        "Chiloé",
+        "Juan Fernández",
+        "Rapa Nui",
+        "Isla Mocha"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Qué es una \"piscola\"?",
+      "o": [
+        "Pisco con bebida cola",
+        "Pisco con limón",
+        "Pisco con jugo",
+        "Pisco con agua tónica"
+      ],
+      "a": 0
+    },
+    {
+      "q": "¿Cuántos corazones tiene un pulpo?",
+      "o": [
+        "1",
+        "2",
+        "3",
+        "8"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Qué mezcla lleva un \"Jote\"?",
+      "o": [
+        "Vino tinto con Coca-Cola",
+        "Pisco con Sprite",
+        "Cerveza con vino",
+        "Ron con Fanta"
+      ],
+      "a": 0
+    },
+    {
+      "q": "¿Cuántas regiones tiene Chile?",
+      "o": [
+        "14",
+        "15",
+        "16",
+        "17"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Cuál es la montaña más alta de América?",
+      "o": [
+        "Ojos del Salado",
+        "Aconcagua",
+        "Chimborazo",
+        "Huascarán"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Qué poeta chileno ganó el Nobel de Literatura en 1971?",
+      "o": [
+        "Nicanor Parra",
+        "Vicente Huidobro",
+        "Pablo Neruda",
+        "Gonzalo Rojas"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Qué equipo chileno ganó la Copa Libertadores de 1991?",
+      "o": [
+        "U. de Chile",
+        "Colo-Colo",
+        "U. Católica",
+        "Cobreloa"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Cuál es la flor nacional de Chile?",
+      "o": [
+        "Rosa",
+        "Copihue",
+        "Añañuca",
+        "Lirio"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Qué dos animales aparecen en el escudo de Chile?",
+      "o": [
+        "Puma y cóndor",
+        "Huemul y cóndor",
+        "Huemul y puma",
+        "Zorro y cóndor"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Cuál es el desierto no polar más árido del mundo?",
+      "o": [
+        "Sahara",
+        "Gobi",
+        "Atacama",
+        "Kalahari"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Qué se conmemora el 18 de septiembre?",
+      "o": [
+        "La firma de la independencia",
+        "La Primera Junta Nacional de Gobierno",
+        "La batalla de Maipú",
+        "Las Glorias del Ejército"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Qué se celebra el 19 de septiembre?",
+      "o": [
+        "El Día del Roto Chileno",
+        "La Primera Junta",
+        "Las Glorias del Ejército",
+        "El Día de la Chicha"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Qué tenista chileno llegó a ser número 1 del mundo?",
+      "o": [
+        "Fernando González",
+        "Nicolás Massú",
+        "Marcelo Ríos",
+        "Nicolás Jarry"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Quién creó a Condorito?",
+      "o": [
+        "Pepo",
+        "Themo Lobos",
+        "Coré",
+        "Alberto Vivanco"
+      ],
+      "a": 0
+    },
+    {
+      "q": "¿Cómo se llama el sobrino de Condorito?",
+      "o": [
+        "Pepe Cortisona",
+        "Coné",
+        "Garganta de Lata",
+        "Huevoduro"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Cuál es el lago más grande de Chile?",
+      "o": [
+        "Llanquihue",
+        "Ranco",
+        "General Carrera",
+        "Villarrica"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Cómo se llama el premio del Festival de Viña?",
+      "o": [
+        "Copihue",
+        "Cóndor",
+        "Pelícano",
+        "Gaviota"
+      ],
+      "a": 3
+    },
+    {
+      "q": "¿Qué plato chileno lleva choclo molido y pino?",
+      "o": [
+        "Humitas",
+        "Pastel de choclo",
+        "Charquicán",
+        "Porotos granados"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Cuál es el nombre mapuche del cerro Santa Lucía?",
+      "o": [
+        "Huelén",
+        "Manquehue",
+        "Tupahue",
+        "Chena"
+      ],
+      "a": 0
+    },
+    {
+      "q": "¿Quién es el máximo goleador histórico de la Roja?",
+      "o": [
+        "Marcelo Salas",
+        "Iván Zamorano",
+        "Eduardo Vargas",
+        "Alexis Sánchez"
+      ],
+      "a": 3
+    },
+    {
+      "q": "¿En qué año fue el terremoto 8,8 del centro-sur de Chile?",
+      "o": [
+        "2005",
+        "2010",
+        "2014",
+        "2015"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Cuál es la capital de Canadá?",
+      "o": [
+        "Toronto",
+        "Vancouver",
+        "Ottawa",
+        "Montreal"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Cuántos países hay en Sudamérica?",
+      "o": [
+        "10",
+        "12",
+        "13",
+        "15"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Qué país ganó el Mundial de fútbol 2022?",
+      "o": [
+        "Francia",
+        "Brasil",
+        "Argentina",
+        "Croacia"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿En qué país está Machu Picchu?",
+      "o": [
+        "Bolivia",
+        "Perú",
+        "Ecuador",
+        "Colombia"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Cuál es el océano más grande?",
+      "o": [
+        "Atlántico",
+        "Índico",
+        "Pacífico",
+        "Ártico"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Cuál es el país más grande del mundo?",
+      "o": [
+        "China",
+        "Canadá",
+        "Estados Unidos",
+        "Rusia"
+      ],
+      "a": 3
+    },
+    {
+      "q": "¿Qué país tiene forma de bota?",
+      "o": [
+        "España",
+        "Italia",
+        "Grecia",
+        "Portugal"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿En qué año cayó el Muro de Berlín?",
+      "o": [
+        "1985",
+        "1989",
+        "1991",
+        "1979"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Cuál es la moneda de Japón?",
+      "o": [
+        "Yuan",
+        "Won",
+        "Yen",
+        "Rupia"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿De qué país es Shakira?",
+      "o": [
+        "Venezuela",
+        "Colombia",
+        "México",
+        "Panamá"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Cuál es el país más poblado del mundo?",
+      "o": [
+        "China",
+        "India",
+        "Estados Unidos",
+        "Indonesia"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Cuál es el \"planeta rojo\"?",
+      "o": [
+        "Venus",
+        "Júpiter",
+        "Marte",
+        "Mercurio"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Cuál es el símbolo químico del oro?",
+      "o": [
+        "Or",
+        "Ag",
+        "Au",
+        "Go"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Cuál es el hueso más largo del cuerpo humano?",
+      "o": [
+        "Húmero",
+        "Fémur",
+        "Tibia",
+        "Columna"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Cuál es el animal terrestre más rápido?",
+      "o": [
+        "León",
+        "Guepardo",
+        "Caballo",
+        "Antílope"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Cuántas patas tiene una araña?",
+      "o": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Qué vitamina produce la piel con el sol?",
+      "o": [
+        "Vitamina A",
+        "Vitamina C",
+        "Vitamina D",
+        "Vitamina B12"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Cuántos segundos tiene una hora?",
+      "o": [
+        "360",
+        "3.600",
+        "6.000",
+        "36.000"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Cuántos lados tiene un hexágono?",
+      "o": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Qué gas le da las burbujas a la cerveza?",
+      "o": [
+        "Oxígeno",
+        "Nitrógeno",
+        "Dióxido de carbono",
+        "Helio"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Quién escribió \"Cien años de soledad\"?",
+      "o": [
+        "Mario Vargas Llosa",
+        "Gabriel García Márquez",
+        "Julio Cortázar",
+        "Isabel Allende"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Qué detective vive en Baker Street?",
+      "o": [
+        "Hércules Poirot",
+        "Sherlock Holmes",
+        "Columbo",
+        "Batman"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿De qué planta se hace el tequila?",
+      "o": [
+        "Caña de azúcar",
+        "Agave",
+        "Cactus",
+        "Maíz"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Qué licor lleva un mojito?",
+      "o": [
+        "Vodka",
+        "Pisco",
+        "Ron",
+        "Gin"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Qué trago lleva tequila, triple sec y limón?",
+      "o": [
+        "Margarita",
+        "Daiquiri",
+        "Cosmopolitan",
+        "Caipiriña"
+      ],
+      "a": 0
+    },
+    {
+      "q": "¿Qué trago lleva vodka y jugo de tomate?",
+      "o": [
+        "Destornillador",
+        "Bloody Mary",
+        "Cuba libre",
+        "Sex on the beach"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Qué lleva un \"Cuba libre\"?",
+      "o": [
+        "Ron y Coca-Cola",
+        "Vodka y naranja",
+        "Gin y tónica",
+        "Pisco y limón"
+      ],
+      "a": 0
+    },
+    {
+      "q": "¿De qué país es originaria la caipiriña?",
+      "o": [
+        "Cuba",
+        "México",
+        "Brasil",
+        "Colombia"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Con qué cereal se hace principalmente el whisky escocés de malta?",
+      "o": [
+        "Trigo",
+        "Maíz",
+        "Cebada",
+        "Arroz"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Quién canta \"Despacito\" junto a Daddy Yankee?",
+      "o": [
+        "Luis Fonsi",
+        "J Balvin",
+        "Ozuna",
+        "Maluma"
+      ],
+      "a": 0
+    },
+    {
+      "q": "¿Qué banda canta \"Bohemian Rhapsody\"?",
+      "o": [
+        "The Beatles",
+        "Queen",
+        "Led Zeppelin",
+        "Pink Floyd"
+      ],
+      "a": 1
+    },
+    {
+      "q": "¿Quién canta \"Tusa\" con Nicki Minaj?",
+      "o": [
+        "Becky G",
+        "Natti Natasha",
+        "Karol G",
+        "Anitta"
+      ],
+      "a": 2
+    },
+    {
+      "q": "¿Cómo se llama el pato más famoso de Disney?",
+      "o": [
+        "Lucas",
+        "Donald",
+        "Rico",
+        "Daffy"
+      ],
+      "a": 1
+    }
+  ],
+  "BOMBA": [
+    "Di una marca de cerveza",
+    "Di un equipo de fútbol",
+    "Di un chilenismo",
+    "Di un país",
+    "Di un trago con pisco",
+    "Di una canción de reggaetón",
+    "Di una comuna de Chile",
+    "Di una fruta",
+    "Di un personaje de dibujos animados",
+    "Di una marca de auto",
+    "Di algo que hay en una cocina",
+    "Di un nombre de hombre que empiece con J",
+    "Di un animal",
+    "Di una serie",
+    "Di una red social",
+    "Di algo que se lleva a la playa",
+    "Di un cantante chileno",
+    "Di una palabra en inglés",
+    "Di un color",
+    "Di algo que te hace tomar",
+    "Di algo que se dice en un carrete",
+    "Di una marca de ropa",
+    "Di una capital del mundo",
+    "Di un futbolista",
+    "Di una película",
+    "Di un superhéroe",
+    "Di una comida rápida",
+    "Di un deporte",
+    "Di una profesión",
+    "Di algo que hay en un baño",
+    "Di una marca de bebida",
+    "Di un instrumento musical",
+    "Di un Pokémon",
+    "Di una parte del cuerpo",
+    "Di un nombre de mujer que empiece con C",
+    "Di un trago con vodka",
+    "Di una estación del Metro",
+    "Di algo que se pone en un completo",
+    "Di un personaje de Los Simpson",
+    "Di una palabra que rime con \"pato\"",
+    "Di un ex de alguien famoso",
+    "Di una app",
+    "Di una banda de rock"
+  ],
+  "REGLAS": [
+    "Nadie puede decir \"tomar\". El que lo diga, toma.",
+    "Prohibido decir nombres. Quien diga un nombre, toma.",
+    "{J} es el \"rey del pulgar\": cuando ponga el pulgar en la mesa, el último en imitarlo toma.",
+    "Todos deben tomar con la mano izquierda. Quien falle, toma.",
+    "Prohibido señalar con el dedo. Quien lo haga, toma.",
+    "Antes de tomar hay que decir \"¡salud, pato!\". Si no, toma doble.",
+    "{J} es el \"maestro de preguntas\": si alguien le responde una pregunta, toma.",
+    "Prohibido decir \"sí\" o \"no\" hasta la próxima regla.",
+    "Cada vez que alguien diga una garabato, toma.",
+    "Quien vaya al baño debe pedir permiso a {J}.",
+    "Prohibido mirar el celular. Al que pillen, toma.",
+    "Todos hablan en tercera persona. Quien diga \"yo\", toma.",
+    "Antes de cada turno, el de turno tiene que decir un piropo al de su derecha.",
+    "{J} es el \"rey del silencio\": cuando se ponga el dedo en la boca, el último en callarse toma.",
+    "Prohibido decir garabatos… pero solo los que terminen en \"-o\".",
+    "Cada vez que suene una canción de reggaetón, el último en pararse a bailar toma.",
+    "Hay que tomar con el meñique levantado 🫖. Quien se olvide, toma.",
+    "Prohibido reírse de las tallas de {J}. Quien se ría, toma.",
+    "Cada vez que alguien diga \"weón\", todos dicen \"¡salud!\" y toma el último.",
+    "Prohibido cruzar los brazos o las piernas.",
+    "Cada vez que alguien diga \"pato\", todos hacen \"cuac\" 🦆. El último toma.",
+    "{J} es el \"espejo\": todos deben imitar sus gestos. Quien no lo haga, toma.",
+    "Prohibido decir los números del 1 al 10. Hay que decirlos en inglés.",
+    "Hay que pedir permiso antes de tomar: \"¿Me das permiso, {J}?\""
+  ],
+  "TRAPS": {
+    "doble": {
+      "name": "Doble carta",
+      "emoji": "✌️",
+      "cost": 3,
+      "target": "player",
+      "desc": "El elegido saca 2 cartas en su próximo turno."
+    },
+    "salto": {
+      "name": "Pierde turno",
+      "emoji": "⛔",
+      "cost": 3,
+      "target": "player",
+      "desc": "El elegido se salta su próximo turno."
+    },
+    "robo": {
+      "name": "Ladrón",
+      "emoji": "🦹",
+      "cost": 4,
+      "target": "player",
+      "desc": "Le robas 3 puntos al elegido."
+    },
+    "trago": {
+      "name": "¡Toma tú!",
+      "emoji": "🍺",
+      "cost": 2,
+      "target": "player",
+      "desc": "El elegido toma 3 tragos."
+    },
+    "seco": {
+      "name": "Al seco",
+      "emoji": "🥃",
+      "cost": 4,
+      "target": "player",
+      "desc": "El elegido se toma el vaso al seco."
+    },
+    "espejo": {
+      "name": "Espejo",
+      "emoji": "🪞",
+      "cost": 3,
+      "target": null,
+      "defense": true,
+      "desc": "Cuando te tiren una trampa, se la devuelves al que te la tiró."
+    },
+    "escudo": {
+      "name": "Escudo",
+      "emoji": "🛡️",
+      "cost": 3,
+      "target": null,
+      "defense": true,
+      "desc": "Cuando te tiren una trampa, la bloqueas."
+    },
+    "paso": {
+      "name": "Paso",
+      "emoji": "⏭️",
+      "cost": 2,
+      "target": null,
+      "desc": "Descarta la carta actual (solo en tu turno)."
+    },
+    "elijo": {
+      "name": "Elijo yo",
+      "emoji": "🎯",
+      "cost": 2,
+      "target": "cat",
+      "desc": "Eliges la categoría de la próxima carta."
+    }
+  },
+  "POINTS": {
+    "reto": 2,
+    "hot": 1,
+    "triviaLocal": 2,
+    "triviaFirst": 3,
+    "triviaOk": 1,
+    "cancion": 3,
+    "bombaSurvive": 1,
+    "comodinPts": 3
+  },
+  "DEFAULT_PLAYLIST": "PLKa4QmbnL6DY"
+}
